@@ -1,0 +1,33 @@
+$$ to create topic - sudo docker exec -it kafka_django-kafka-1 /opt/kafka/bin/kafka-topics.sh \
+  --create \
+  --topic update \
+  --partitions 3 \
+  --replication-factor 1 \
+  --bootstrap-server localhost:9092
+
+
+$$ to make an producer - sudo docker exec -it kafka_django-kafka-1 /opt/kafka/bin/kafka-console-producer.sh \
+  --topic update \
+  --bootstrap-server localhost:9092
+
+
+
+$$ to  make an consumer - sudo docker exec -it kafka_django-kafka-1 /opt/kafka/bin/kafka-console-consumer.sh \
+  --topic update \
+  --group group-1 \
+  --bootstrap-server localhost:9092
+
+  in 3 terminal
+
+  
+
+consumer group 2
+sudo docker exec -it kafka_django-kafka-1 /opt/kafka/bin/kafka-console-consumer.sh \
+  --topic update \
+  --group group-2 \
+  --bootstrap-server localhost:9092
+
+   in 3 terminal
+
+
+
